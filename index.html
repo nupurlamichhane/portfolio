@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nupur Lamichhane | Portfolio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="light-mode">
+    <nav class="navbar">
+        <ul class="nav-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#resume">Resume</a></li>
+            <li><a href="#clocks">Clocks</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+    <header id="home" class="hero">
+        <div class="container">
+            <h1>PORTFOLIO</h1>
+            <h2 class="name-title">NUPUR LAMICHHANE</h2>
+            <p class="subtitle">Computer Science Student & Tech Enthusiast</p>
+        </div>
+    </header>
+
+    <main>
+<section class="resume-section" id="resume">
+  <div class="fade-in-up">
+    <h2 class="section-title">My Resume</h2>
+  </div>
+  <div class="resume-wrap fade-in-up" style="--d:0.1s">
+    <img src="images/resume.jpg" alt="Nupur's Resume" class="resume-img" />
+  </div>
+</section>
+<!-- CLOCKS SECTION -->
+<section id="clocks" class="clocks-section container">
+    <h3 class="section-header">TIMEZONES</h3>
+
+    <div class="clocks-container">
+
+        <!-- Local Time Clock -->
+        <div class="clock-wrapper">
+            <h4>Local Time</h4>
+
+            <div class="clock" id="local-clock">
+                <div class="clock-face">
+                    <div class="hand hour-hand" id="local-hour"></div>
+                    <div class="hand min-hand" id="local-min"></div>
+                    <div class="hand second-hand" id="local-sec"></div>
+                    <div class="clock-center"></div>
+                </div>
+            </div>
+
+            <p class="digital-time" id="local-digital">00:00:00</p>
+        </div>
+
+        <!-- Nepal Time Clock -->
+        <div class="clock-wrapper">
+            <h4>Nepal Time</h4>
+
+            <div class="clock" id="nepal-clock">
+                <div class="clock-face">
+                    <div class="hand hour-hand" id="nepal-hour"></div>
+                    <div class="hand min-hand" id="nepal-min"></div>
+                    <div class="hand second-hand" id="nepal-sec"></div>
+                    <div class="clock-center"></div>
+                </div>
+            </div>
+
+            <p class="digital-time" id="nepal-digital">00:00:00</p>
+        </div>
+
+    </div>
+</section>
+        <!-- CONTACT SECTION -->
+        <section id="contact" class="contact-section container">
+            <h3 class="section-header">CONTACT ME</h3>
+            <div class="contact-form-wrapper">
+                
+
+                    <div class="form-group">
+                        <label for="name">Name</label>
+                        <input type="text" id="name" name="name" required placeholder="Your Name">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">Email</label>
+                        <input type="email" id="email" name="email" required placeholder="Your Email">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="message">Message</label>
+                        <textarea id="message" name="message" rows="5" required placeholder="Your Message"></textarea>
+                    </div>
+
+                    <!-- Honeypot Spam Protection -->
+                    <input type="checkbox" name="botcheck" class="hidden" style="display: none;">
+
+                    <button type="submit" class="submit-btn">Send Message</button>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; <span id="current-year"></span> Nupur Lamichhane. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
