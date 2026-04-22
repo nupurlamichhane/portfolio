@@ -1,85 +1,118 @@
-document.addEventListener('DOMContentLoaded', () => {
-    // --- 1. Theme Shifting Logic ---
-    function updateTheme() {
-        const currentHour = new Date().getHours(); // Local time hour (0-23)
-        // 6am to 5:59pm (6 to 17) -> Light Mode
-        // 6pm to 5:59am (18 to 5) -> Dark Mode
-        
-        if (currentHour >= 6 && currentHour < 18) {
-            document.body.classList.remove('dark-mode');
-            document.body.classList.add('light-mode');
-        } else {
-            document.body.classList.remove('light-mode');
-            document.body.classList.add('dark-mode');
-        }
+/* ===== THEME (auto dark/light by time) ===== */
+    function applyTheme() {
+      const hour = new Date().getHours();
+      const isDark = hour < 6 || hour >= 18;
+      document.body.classList.toggle('dark', isDark);
+      document.body.classList.toggle('light', !isDark);
     }
+    applyTheme();
+    setInterval(applyTheme, 60 * 1000);
 
-    // Initialize theme
-    updateTheme();
-    // Check every minute if theme needs to change
-    setInterval(updateTheme, 60000);
-
-
-    // --- 2. Analogue Clocks Logic ---
-    const localHourHand = document.getElementById('local-hour');
-    const localMinHand = document.getElementById('local-min');
-    const localSecHand = document.getElementById('local-sec');
-    const localDigital = document.getElementById('local-digital');
-
-    const nepalHourHand = document.getElementById('nepal-hour');
-    const nepalMinHand = document.getElementById('nepal-min');
-    const nepalSecHand = document.getElementById('nepal-sec');
-    const nepalDigital = document.getElementById('nepal-digital');
-
-    function formatDigital(date) {
-        return date.toLocaleTimeString('en-US', { hour12: true });
-    }
-
-    function setClock(date, hourHand, minHand, secHand, digitalEl) {
-        const seconds = date.getSeconds();
-        const secondsDegrees = ((seconds / 60) * 360) + 90;
-        secHand.style.transform = `rotate(${secondsDegrees}deg)`;
-
-        const mins = date.getMinutes();
-        const minsDegrees = ((mins / 60) * 360) + ((seconds/60)*6) + 90;
-        minHand.style.transform = `rotate(${minsDegrees}deg)`;
-
-        const hour = date.getHours();
-        const hourDegrees = ((hour / 12) * 360) + ((mins/60)*30) + 90;
-        hourHand.style.transform = `rotate(${hourDegrees}deg)`;
-
-        // Prevent CSS transition glitch when going from 359deg to 90deg (0 sec)
-        if (seconds === 0) {
-            secHand.style.transition = 'none';
-        } else {
-            secHand.style.transition = 'all 0.05s cubic-bezier(0.1, 2.7, 0.58, 1)';
-        }
-
-        digitalEl.textContent = formatDigital(date);
-    }
-
+    /* ===== CLOCKS ===== */
     function updateClocks() {
-        const now = new Date();
-        
-        // Update Local Clock
-        setClock(now, localHourHand, localMinHand, localSecHand, localDigital);
-
-        // Update Nepal Clock (UTC +5:45)
-        // Get UTC time in ms
-        const utc = now.getTime() + (now.getTimezoneOffset() * 60000);
-        // Nepal offset is 5 hours and 45 minutes = 5.75 hours
-        const nepalOffset = 5.75;
-        const nepalTime = new Date(utc + (3600000 * nepalOffset));
-        
-        setClock(nepalTime, nepalHourHand, nepalMinHand, nepalSecHand, nepalDigital);
+      const now = new Date();
+      const userClockEl = document.getElementById('userClock');
+      const userDateEl  = document.getElementById('userDate');
+      const userZoneEl  = document.getElementById('userZone');
+      if (userClockEl) userClockEl.textContent = now.toLocaleTimeString('en-US', { hour:'2-digit', minute:'2-digit', second:'2-digit', hour12:true });
+      if (userDateEl)  userDateEl.textContent  = now.toLocaleDateString('en-US', { weekday:'short', month:'short', day:'numeric' });
+      if (userZoneEl)  userZoneEl.textContent  = Intl.DateTimeFormat().resolvedOptions().timeZone;
+      const nepalClockEl = document.getElementById('nepalClock');
+      const nepalDateEl  = document.getElementById('nepalDate');
+      if (nepalClockEl) nepalClockEl.textContent = now.toLocaleTimeString('en-US', { timeZone:'Asia/Kathmandu', hour:'2-digit', minute:'2-digit', second:'2-digit', hour12:true });
+      if (nepalDateEl)  nepalDateEl.textContent  = now.toLocaleDateString('en-US', { timeZone:'Asia/Kathmandu', weekday:'short', month:'short', day:'numeric' });
     }
-
+    updateClocks();
     setInterval(updateClocks, 1000);
-    updateClocks(); // initial call
 
-    // Set current year in footer
-    const yearEl = document.getElementById('current-year');
-    if (yearEl) {
-        yearEl.textContent = new Date().getFullYear();
+    /* ===== NAVBAR SCROLL ===== */
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      if (navbar) navbar.classList.toggle('scrolled', window.scrollY > 60);
+    }, { passive: true });
+
+    /* ===== ACTIVE NAV LINK ON SCROLL ===== */
+    const sections = document.querySelectorAll('section[id]');
+    const navLinks = document.querySelectorAll('.nav-links a');
+    window.addEventListener('scroll', () => {
+      let current = '';
+      sections.forEach(sec => {
+        if (window.scrollY >= sec.offsetTop - 100) current = sec.id;
+      });
+      navLinks.forEach(link => {
+        link.classList.remove('active');
+        if (link.getAttribute('href') === '#' + current) link.classList.add('active');
+      });
+    }, { passive: true });
+
+    /* ===== HAMBURGER ===== */
+    const hamburger  = document.getElementById('hamburger');
+    const mobileMenu = document.getElementById('mobileMenu');
+    if (hamburger && mobileMenu) {
+      hamburger.addEventListener('click', () => {
+        hamburger.classList.toggle('open');
+        mobileMenu.classList.toggle('open');
+        document.body.style.overflow = mobileMenu.classList.contains('open') ? 'hidden' : '';
+      });
+      mobileMenu.querySelectorAll('a').forEach(link => {
+        link.addEventListener('click', () => {
+          hamburger.classList.remove('open');
+          mobileMenu.classList.remove('open');
+          document.body.style.overflow = '';
+        });
+      });
     }
-});
+
+    /* ===== RIPPLE ===== */
+    document.querySelectorAll('.btn').forEach(btn => {
+      btn.addEventListener('click', function(e) {
+        const ripple = document.createElement('span');
+        ripple.classList.add('ripple');
+        const rect = btn.getBoundingClientRect();
+        const size = Math.max(rect.width, rect.height);
+        ripple.style.cssText = `width:${size}px;height:${size}px;left:${e.clientX-rect.left-size/2}px;top:${e.clientY-rect.top-size/2}px;`;
+        btn.appendChild(ripple);
+        ripple.addEventListener('animationend', () => ripple.remove());
+      });
+    });
+
+    /* ===== SCROLL REVEAL ===== */
+    const revealTargets = document.querySelectorAll('.fade-in-up, .section-label');
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+    revealTargets.forEach(el => observer.observe(el));
+
+    /* ===== CONTACT FORM ===== */
+    const form       = document.getElementById('contactForm');
+    const submitBtn  = document.getElementById('submitBtn');
+    const btnText    = document.getElementById('btnText');
+    const successMsg = document.getElementById('formSuccess');
+    const errorMsg   = document.getElementById('formError');
+    if (form) {
+      form.addEventListener('submit', async function(e) {
+        e.preventDefault();
+        submitBtn.disabled = true;
+        btnText.textContent = 'Sending…';
+        successMsg.style.display = 'none';
+        errorMsg.style.display   = 'none';
+        try {
+          const response = await fetch(form.action, {
+            method: 'POST',
+            body: new FormData(form),
+            headers: { 'Accept': 'application/json' }
+          });
+          if (response.ok) { successMsg.style.display = 'block'; form.reset(); }
+          else { errorMsg.style.display = 'block'; }
+        } catch (err) {
+          errorMsg.style.display = 'block';
+        }
+        submitBtn.disabled = false;
+        btnText.textContent = 'Send Message ✈';
+      });
+    }

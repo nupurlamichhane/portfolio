@@ -1,118 +1,176 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Nupur Lamichhane | Portfolio</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Nupur Lamichhane — Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <!-- CSS -->
+  <link rel="stylesheet" href="style.css">
 </head>
-<body class="light-mode">
-    <nav class="navbar">
-        <ul class="nav-links">
-            <li><a href="#home">Home</a></li>
-            <li><a href="#resume">Resume</a></li>
-            <li><a href="#clocks">Clocks</a></li>
-            <li><a href="#contact">Contact</a></li>
-        </ul>
-    </nav>
-    <header id="home" class="hero">
-        <div class="container">
-            <h1>PORTFOLIO</h1>
-            <h2 class="name-title">NUPUR LAMICHHANE</h2>
-            <p class="subtitle">Computer Science Student & Tech Enthusiast</p>
-        </div>
-    </header>
+<body>
 
-    <main>
-<section class="resume-section" id="resume">
-  <div class="fade-in-up">
-    <h2 class="section-title">My Resume</h2>
+  <!-- NAVBAR -->
+  <nav class="navbar" id="navbar">
+    <a href="#home" class="nav-logo">N<span class="accent">.</span></a>
+    <ul class="nav-links">
+      <li><a href="#home" class="active">About</a></li>
+      <li><a href="#clocks">Time</a></li>
+      <li><a href="#projects">Resume/Projects</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <button class="hamburger" id="hamburger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <!-- MOBILE MENU -->
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#home">About</a>
+    <a href="#clocks">Time</a>
+    <a href="#projects">Projects</a>
+    <a href="#contact">Contact</a>
   </div>
-  <div class="resume-wrap fade-in-up" style="--d:0.1s">
-    <img src="images/resume.jpg" alt="Nupur's Resume" class="resume-img" />
-  </div>
-</section>
-<!-- CLOCKS SECTION -->
-<section id="clocks" class="clocks-section container">
-    <h3 class="section-header">TIMEZONES</h3>
 
-    <div class="clocks-container">
+  <!-- HOME / ABOUT -->
+  <section id="home">
+    <div class="hero-bg-blob"></div>
+    <div class="hero-inner">
 
-        <!-- Local Time Clock -->
-        <div class="clock-wrapper">
-            <h4>Local Time</h4>
-
-            <div class="clock" id="local-clock">
-                <div class="clock-face">
-                    <div class="hand hour-hand" id="local-hour"></div>
-                    <div class="hand min-hand" id="local-min"></div>
-                    <div class="hand second-hand" id="local-sec"></div>
-                    <div class="clock-center"></div>
-                </div>
-            </div>
-
-            <p class="digital-time" id="local-digital">00:00:00</p>
+      <!-- LEFT: Name + Buttons -->
+      <div class="hero-left">
+        <p class="hero-greeting">Hello, I'm</p>
+        <h1 class="hero-name">Nupur Lamichhane</h1>
+        <p class="hero-subtitle">Second year BSCS student</p>
+        <div class="hero-btns">
+          <a href="#projects" class="btn btn-primary">View My Resume and Projects</a>
+          <a href="#contact" class="btn btn-outline">Get In Touch</a>
         </div>
+      </div>
 
-        <!-- Nepal Time Clock -->
-        <div class="clock-wrapper">
-            <h4>Nepal Time</h4>
-
-            <div class="clock" id="nepal-clock">
-                <div class="clock-face">
-                    <div class="hand hour-hand" id="nepal-hour"></div>
-                    <div class="hand min-hand" id="nepal-min"></div>
-                    <div class="hand second-hand" id="nepal-sec"></div>
-                    <div class="clock-center"></div>
-                </div>
-            </div>
-
-            <p class="digital-time" id="nepal-digital">00:00:00</p>
-        </div>
+      <!-- RIGHT: About Me -->
+      <div class="hero-right">
+        <div class="section-label">About Me</div>
+        <p>I am a second year Computer Science student, I enjoy coding and am always curious to learn new things and improve my skills, not just in the field of technology and coding but also various other fields.</p>
+        <p>I have experience working as an intern where I handled responsibilities like communicating with people, organizing events, and managing data. These experiences helped me build confidence, teamwork, and time management skills. I am adaptable, enjoy working with others, and aim to keep learning and growing in both my academic and professional journey.</p>
+      </div>
 
     </div>
-</section>
-        <!-- CONTACT SECTION -->
-        <section id="contact" class="contact-section container">
-            <h3 class="section-header">CONTACT ME</h3>
-            <div class="contact-form-wrapper">
-                
+    <div class="scroll-indicator">
+      <span>scroll</span>
+      <div class="scroll-line"></div>
+    </div>
+  </section>
 
-                    <div class="form-group">
-                        <label for="name">Name</label>
-                        <input type="text" id="name" name="name" required placeholder="Your Name">
-                    </div>
+  <!-- CLOCKS -->
+  <section id="clocks">
+    <div class="section-label fade-in-up">Live Time</div>
+    <h2 class="section-title fade-in-up" style="text-align:center;--d:0.05s">
+      <em>NEPAL</em> TIME <em>&amp;</em> YOUR <em>LOCAL</em> TIME
+    </h2>
+    <div class="clocks-wrapper">
+      <div class="clock-card fade-in-up" style="--d:0.1s">
+        <div class="clock-flag"></div>
+        <div class="clock-label">Nepal Time</div>
+        <div class="clock-time" id="nepalClock">--:--:--</div>
+        <div class="clock-date" id="nepalDate"></div>
+        <div class="clock-zone">UTC +5:45 · Kathmandu</div>
+      </div>
+      <div class="clock-sep">·</div>
+      <div class="clock-card fade-in-up" style="--d:0.2s">
+        <div class="clock-flag"></div>
+        <div class="clock-label">Your Local Time</div>
+        <div class="clock-time" id="userClock">--:--:--</div>
+        <div class="clock-date" id="userDate"></div>
+        <div class="clock-zone" id="userZone">Detecting timezone…</div>
+      </div>
+    </div>
+  </section>
 
-                    <div class="form-group">
-                        <label for="email">Email</label>
-                        <input type="email" id="email" name="email" required placeholder="Your Email">
-                    </div>
+  <!-- RESUME -->
+  <section id="resume" style="padding: 5rem 5%; text-align: center; background: var(--bg-alt);">
+    <div class="fade-in-up">
+      <div class="section-label">Below is my resume</div>
+      <h2 class="section-title"><em>Resume</em></h2>
+    </div>
+    <div class="resume-wrap fade-in-up" style="--d:0.1s">
+      <img src="images/resume.jpg" alt="Nupur's Resume" class="resume-img" />
+    </div>
+    <div class="resume-download fade-in-up" style="--d:0.2s">
+    <a href="images/resume.pdf" download class="btn btn-primary btn-large">⬇ Download Resume (PDF)</a>
+    </div>
+  </section>
 
-                    <div class="form-group">
-                        <label for="message">Message</label>
-                        <textarea id="message" name="message" rows="5" required placeholder="Your Message"></textarea>
-                    </div>
-
-                    <!-- Honeypot Spam Protection -->
-                    <input type="checkbox" name="botcheck" class="hidden" style="display: none;">
-
-                    <button type="submit" class="submit-btn">Send Message</button>
-                </form>
-            </div>
-        </section>
-    </main>
-
-    <footer>
-        <div class="container">
-            <p>&copy; <span id="current-year"></span> Nupur Lamichhane. All rights reserved.</p>
+  <!-- PROJECTS -->
+  <section id="projects">
+    <div class="projects-header fade-in-up">
+      <div class="section-label">My Work</div>
+      <h2 class="section-title" style="--d:0.05s">Things I've <em>built.</em></h2>
+    </div>
+    <div class="projects-grid">
+      <div class="project-card fade-in-up" style="--d:0.1s">
+        <div class="project-img-wrap">
+          <div class="project-img-placeholder" style="--c:#EAF4FC;">
+            <span class="project-emoji">🧠</span>
+          </div>
+          <div class="project-overlay">
+            <a href="https://nupurlamichhane.github.io/web-dev-class/Project/" target="_blank" class="btn btn-primary" style="padding:0.55rem 1.1rem;font-size:0.78rem;">Live</a>
+            <a href="https://github.com/nupurlamichhane/web-dev-class/tree/e3aba94e868112020c18a5519c8c57d594f9835d/Project" target="_blank" class="btn btn-outline" style="padding:0.55rem 1.1rem;font-size:0.78rem;border-color:rgba(255,255,255,0.5);color:#fff;">Code</a>
+          </div>
         </div>
-    </footer>
+        <div class="project-info">
+          <div class="project-tags"><span>HTML</span><span>CSS</span><span>JavaScript</span></div>
+          <div class="project-title">Quiz Game Website</div>
+          <p class="project-desc">An interactive quiz game website built with HTML, CSS, and JavaScript. Features multiple questions, score tracking, and a clean, engaging user interface.</p>
+        </div>
+      </div>
+    </div>
+  </section>
 
-    <script src="script.js"></script>
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="contact-header fade-in-up">
+      <div class="section-label">Stay In Touch</div>
+      <h2 class="section-title">Contact Me!!</h2>
+    </div>
+    <div class="contact-form-wrap fade-in-up" style="--d:0.1s">
+      <form class="contact-form" id="contactForm"
+            action="https://formspree.io/f/YOUR_FORM_ID" method="POST">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="name">Your Name</label>
+            <input type="text" id="name" name="name" placeholder="Your Name" required />
+          </div>
+          <div class="form-group">
+            <label for="email">Your Email</label>
+            <input type="email" id="email" name="email" placeholder="name@email.com" required />
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="subject">Subject</label>
+          <input type="text" id="subject" name="subject" placeholder="Subject" required />
+        </div>
+        <div class="form-group">
+          <label for="message">Message</label>
+          <textarea id="message" name="message" rows="5" placeholder="Message" required></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary btn-large btn-full" id="submitBtn">
+          <span id="btnText">Send Message ✈</span>
+        </button>
+        <div class="form-success" id="formSuccess">Message sent! I'll get back to you soon.</div>
+        <div class="form-error" id="formError">⚠ Something went wrong. Please try again or email me directly.</div>
+      </form>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <p>© 2025 Nupur Lamichhane</p>
+  </footer>
+
+  <!-- JS -->
+  <script src="script.js"></script>
 </body>
-
 </html>
